@@ -213,7 +213,7 @@ class SSObject:
             return self.object.upper() + frame.upper()
         else:
             return frame
- 
+    
     def X(self, times, frame='J2000', center=None):
         if center is None:
             center = self.orbits

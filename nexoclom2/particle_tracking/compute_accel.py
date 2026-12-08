@@ -39,10 +39,9 @@ def compute_accel(packets, output):
         # this points from the Sun to object, i.e. anti-Sunward
         
         out_of_shadow = np.ones(len(packets), dtype=bool)
-        for obj in output.objects.values():
-            if obj.type != 'Star':
-                out_of_shadow *= output.positions[obj.object].out_of_shadow(
-                    obj, packets)
+        for pos in output.positions.values():
+            if pos.type != 'Star':
+                out_of_shadow *= pos.out_of_shadow(packets)
             else:
                 pass
             

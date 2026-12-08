@@ -188,3 +188,6 @@ class Input:
             os.makedirs(os.path.dirname(savefile))
          
         return str(savefile)
+
+    def save_inputs(self):
+        pass
