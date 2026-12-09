@@ -4,10 +4,10 @@ channels:
   - http://ssb.stsci.edu/astroconda
   - defaults
 dependencies:
-  - python=3.15
+  - python=3.14
+  - ipython
   - poetry
   - pip
-  - pipx
   - python-dotenv
   - git
   - pylint
