@@ -54,9 +54,9 @@ class ModelResult:
                 for objname, obj in output.objects.items():
                     if obj.type != 'Star':
                         pos = output.positions[objname]
-                        out_of_shadow *= pos.out_of_shadow(obj, packets)
+                        out_of_shadow *= pos.out_of_shadow(packets)
                     
-                x_sun = -startpos.sun_dir(0*u.s)[0,:]
+                x_sun = -startpos.sundir(0*u.s)[0,:]
                 vr_startpt = np.sum(V * x_sun[np.newaxis, :], axis=1)
                 r_startpt = np.linalg.norm(X, axis=1).to(u.au)
         

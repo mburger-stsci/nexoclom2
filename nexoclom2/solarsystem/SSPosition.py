@@ -33,6 +33,8 @@ class SSPosition:
 
     def __init__(self, ssobject, geometry, runtime, frame='J2000', ntimes=1000):
         self.object = ssobject.object
+        self.type = ssobject.type
+        self.radius = ssobject.radius
         self.runtime = runtime
         self.endtime = geometry.modeltime
         center = SSObject(geometry.center)
@@ -110,8 +112,8 @@ class SSPosition:
                                                  self.sundir_y(t),
                                                  self.sundir_z(t)])
         
-    def out_of_shadow(self, obj, packets):
-        if obj.type == 'Star':
+    def out_of_shadow(self, packets):
+        if self.type == 'Star':
             return np.ones(len(packets)).astype(bool)
         else:
             x_obj = self.X(packets.time)
@@ -122,5 +124,5 @@ class SSPosition:
             costheta = np.sum(x_from_obj * x_sun, axis=1)/r_from_obj
             sintheta = np.sqrt(1 - costheta**2)
             
-            return ((sintheta * r_from_obj >= obj.radius) |
+            return ((sintheta * r_from_obj >= self.radius) |
                     (costheta >= 0))

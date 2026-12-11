@@ -1,13 +1,13 @@
-name: nexoclom2
+name: nexoclom2_dev
 channels:
   - conda-forge
   - http://ssb.stsci.edu/astroconda
   - defaults
 dependencies:
-  - python=3.13
+  - python=3.14
+  - ipython
   - poetry
   - pip
-  - pipx
   - python-dotenv
   - git
   - pylint

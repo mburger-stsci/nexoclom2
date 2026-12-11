@@ -40,8 +40,12 @@ class Options(InputClass):
         Zero point for measuring the outer edge. Must be 'start_point' or
         'center'
     
-    random_seed : int >= 0, None, Default = None
+    random_seed: int >= 0, None, Default = None
         seed for random generator
+        
+    frame: str, None, Default=None
+        Frame to transform output to. Possible values are ('J2000', 'SOLAR', 'SOLARFIXED',
+        None)
     """
     def __init__(self, options):
         super().__init__(options)
@@ -121,6 +125,11 @@ class Options(InputClass):
 
             allowed_frames = ('J2000', 'SOLAR', 'SOLARFIXED', None)
             frame = options.get('frame', None)
+            if frame is not None:
+                frame = frame.upper()
+            else:
+                pass
+                
             if frame in allowed_frames:
                 self.frame = frame
             else:

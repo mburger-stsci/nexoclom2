@@ -98,15 +98,18 @@ def save_final_state(output, final_state):
             store['final_state'].attrs['frame'] = output.frame
         else:
             pass
-        
-        if output.inputs.options.frame is None:
-            newframe = output.objects[output.startpoint].solar_fixed_frame
+            
+        obj = output.objects[output.startpoint]
+        stpoint = output.positions[output.startpoint]
+        if (output.inputs.options.frame is None) and (obj.type == 'Planet'):
+            newframe = obj.solar_fixed_frame
+        elif (output.inputs.options.frame is None) and (obj.type == 'Moon'):
+            newframe = output.frame
         else:
-            newframe = output.inputs.options.frame
-        
+            newframe = f'{stpoint.object.upper()}{output.inputs.options.frame}'
+            
         if output.frame != newframe:
             # Put into solarfixed frame centered at startpoint
-            stpoint = output.positions[output.startpoint]
             unit = output.objects[output.startpoint].unit
             
             store['final_state'].attrs['frame'] = newframe
@@ -241,7 +244,7 @@ class StartingPointSaved:
         if 'SOLAR' in self.frame:
             self.local_time = np.mod(self.longitude * 12*u.hr/(180*u.deg) + 12*u.hr, 24*u.hr)
         else:
-            assert False
+            self.local_time = None
     
         rad = np.column_stack([self.x, self.y, self.z])
         east = np.column_stack([self.y, -self.x, np.zeros_like(self.z)])

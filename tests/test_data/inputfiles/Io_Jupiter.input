@@ -1,11 +1,12 @@
 geometry.center = Jupiter
 geometry.StartPoint = Io
-geometry.phi = 0
+geometry.modeltime = 2026-10-19T00:00:00
 geometry.include = Jupiter, Io
 
 # Full surface
 SpatialDist.type = uniform
 spatialdist.exobase = 1.4
+spatialdist.frame = IAU
 
 speeddist.type = flat
 speeddist.vmin = 4.

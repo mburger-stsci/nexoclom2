@@ -39,8 +39,7 @@ def lossrate(packets, output):
         out_of_shadow = np.ones(len(packets), dtype=bool)
         for obj in output.objects.values():
             if obj.type != 'Star':
-                out_of_shadow *= output.positions[obj.object].out_of_shadow(
-                    obj, packets)
+                out_of_shadow *= output.positions[obj.object].out_of_shadow(packets)
             else:
                 pass
         
