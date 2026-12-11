@@ -37,7 +37,8 @@ dependencies = [
     "pytest (>=9)",
     "ruff>=0.16.1",
     "mypy>=2.3.0,<3.0.0",
-    "dask (>=2026.8.0,<2027.0.0)",
+    "dask[distributed] (>=2026.11.0,<2027.0.0)",
+    "dash (>=4.5.2,<5.0.0)",
 ]
 
 [build-system]

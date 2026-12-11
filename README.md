@@ -32,12 +32,10 @@ see something like this:
 * NOTE: I think Anaconda python likes the bash shell, but there
 are probably ways around that. 
 
-2. Download the file [nexoclom2_environment.yml](https://stsci.box.com/s/bvb6vj0z05l4uzmm92uy8u43hdnywx8s "nexoclom_environment.yml")
-
-3. Create the conda environment:
+2. Create a conda environment:
 
     ```
-    (base) [sunra m🍔 /~/]$ conda env create -f nexoclom2_environment.yml
+    (base) [sunra m🍔 /~/]$ conda env create -n nexoclom2 python=3.14
     ```
    
 4. To use this environment run:

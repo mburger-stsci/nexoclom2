@@ -106,8 +106,8 @@ def save_final_state(output, final_state):
         elif (output.inputs.options.frame is None) and (obj.type == 'Moon'):
             newframe = output.frame
         else:
-            newframe = output.inputs.options.frame
-        
+            newframe = f'{stpoint.object.upper()}{output.inputs.options.frame}'
+            
         if output.frame != newframe:
             # Put into solarfixed frame centered at startpoint
             unit = output.objects[output.startpoint].unit
